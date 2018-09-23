@@ -1,7 +1,7 @@
 # Welcome
 The 1NTERRUPT Treasure Hunt is our take on a capture-the-flag (CTF) game and the files here set up the entire environment. It's just called "terraform" here because, well, you know how it goes when you rush to get something done in the "dev" phase with every intention of updating it before it goes live, and then... it goes live. So, when references are made in this wiki to the Treasure Hunt repository, we mean the "terraform" repository.
 
-You will need an AWS account of your own in order to run the Treasure Hunt. We do provide hosting for our chapters.
+You will need an AWS account of your own in order to run the Treasure Hunt. We do provide hosting for our chapters, so provide those accounts.
 
 There are two key files that you'll need to customize for your particular set up, which will be addressed in this wiki:
 
@@ -21,15 +21,13 @@ If you're here on GitHub, we'll assume that you have git installed and know how 
 
 ## Amazon Web Services (AWS)
 ### AWS credentials
-Create a file called > credentials, with no file extension, and place it in a hidden directory called > aws in the root of your home directory, if it doesn't already exist. This file is referenced by Terraform and the credentials used to stand up the AWS environment.
+Create a file called **credentials**, with no file extension, and place it in a hidden directory called **aws** in the root of your home directory, if it doesn't already exist. This file is referenced by Terraform and the credentials used to stand up the AWS environment.
 
 The file should look something like this:
 
-> [default]
-
-> aws_access_key_id=[20-character_string]
-
-> aws_secret_access_key=[40-character_string]
+    [default]
+    aws_access_key_id=[20-character_string]
+    aws_secret_access_key=[40-character_string]
 
 A couple notes on AWS credentials:
 * If you have only one account that you work with, then stick with the [default] profile name. The [default] profile is used by... wait for it... default;
@@ -42,7 +40,7 @@ Terraform is available for free from Hashicorp and it's what we use to stand up 
 ### Configuration
 Install Terraform and initialize it in the [ROOT] directory by running `terraform init`.
 
-As mentioned above, the > variables.tf file in [ROOT] is one of two important variable files that you'll need to customize. Instructions on how to modify the file are included in the file.
+As mentioned above, the **variables.tf** file in [ROOT] is one of two important variable files that you'll need to customize. Instructions on how to modify the file are included in the file.
 ### Running Terraform
 Run the following from the [ROOT] directory:
 
@@ -53,9 +51,9 @@ Run the following from the [ROOT] directory:
 `terraform apply`
 
 ## Ansible
-One of the instances created by Terraform is called > backstage, and this instance is the central configuration server from which Ansible is run to install software, users, create and populate directories, etc., on all of the EC2 instances. To get there, you'll need to ssh in:
+One of the instances created by Terraform is called _backstage_, and this instance is the central configuration server from which Ansible is run to install software, users, create and populate directories, etc., on all of the EC2 instances. To get there, you'll need to ssh in:
 
-`ssh -i ~/.ssh/[key.pem] ubuntu@[ip_address_of_backstage_server]` - Substitute the key file name for the name of the .pem file you created above, and substitute the IP for the one that was assigned to > backstage or, you can use the domain name with a domain that you own.
+`ssh -i ~/.ssh/[key.pem] ubuntu@[ip_address_of_backstage_server]` - Substitute the key file name for the name of the .pem file you created above, and substitute the IP for the one that was assigned to _backstage_ or, you can use the domain name with a domain that you own.
 
 Change directories to the > ansible directory and run the following:
 
