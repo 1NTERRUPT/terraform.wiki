@@ -26,7 +26,9 @@ Create a file called > credentials, with no file extension, and place it in a hi
 The file should look something like this:
 
 > [default]
+
 > aws_access_key_id=[20-character_string]
+
 > aws_secret_access_key=[40-character_string]
 
 A couple notes on AWS credentials:
@@ -42,9 +44,12 @@ Install Terraform and initialize it in the [ROOT] directory by running `terrafor
 
 As mentioned above, the > variables.tf file in [ROOT] is one of two important variable files that you'll need to customize. Instructions on how to modify the file are included in the file.
 ### Running Terraform
-Run the following from the [ROOT] directory
+Run the following from the [ROOT] directory:
+
 `terraform validate`
+
 `terraform plan`
+
 `terraform apply`
 
 ## Ansible
