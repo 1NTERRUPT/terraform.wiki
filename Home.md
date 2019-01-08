@@ -19,7 +19,7 @@ Also, please note that these instructions have been written by and for Mac/Linux
 ## Git
 If you're here on GitHub, we'll assume that you have git installed and know how to clone this repository. We'll refer to the root directory of the Treasure Hunt repository as **[ROOT]** from here on out.
 
-Create a directory somewhere on your machine and enter the command: `git clone [repositoryURL]`
+Create a directory somewhere on your machine and enter the command: `git clone https://github.com/1NTERRUPT/terraform.git`
 
 That will create a directory called "terraform," which will include all of the content here on GitHub.
 
