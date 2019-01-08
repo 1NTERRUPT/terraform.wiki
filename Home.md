@@ -3,10 +3,13 @@ The 1NTERRUPT Treasure Hunt is our take on a capture-the-flag (CTF) game and the
 
 Currently, the content for the Treasure Hunt itself is available only to our chapters and we provide the AWS credentials to be used. If you have your own AWS account, you can certainly clone what's available here and create your own content.
 
-There are two key files that you'll need to customize for your particular set up, which will be addressed in this wiki:
+The basic steps are:
 
-* The Terraform **variables.tf** file
-* The Ansible **common.yml** variables file
+1. Clone the repository from GitHub
+1. Modify the key variables files
+1. Run Terraform
+1. Run Ansible
+1. Have fun
 
 # Getting started
 We use Terraform and Ansible to build the infrastructure and then configure the instances, respectively. You do need Terraform to be installed locally, but you won't need Ansible installed.
