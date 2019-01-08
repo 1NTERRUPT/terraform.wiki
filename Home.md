@@ -62,7 +62,9 @@ Run the following from the [ROOT] directory:
 ## Ansible
 One of the instances created by Terraform is called _backstage_, and this instance is the central configuration server from which Ansible is run to install software, users, create and populate directories, etc., on all of the EC2 instances. To get there, you'll need to ssh in:
 
-`ssh -i ~/.ssh/[key.pem] ubuntu@backstage.events.1nterrupt.com` - Substitute the key file name for the name of the .pem file you created above.
+`ssh -i ~/.ssh/[key.pem] [user]@[url]` 
+
+- Substitute the key file name for the name of the .pem file you received, and the user name and url will be provided.
 
 Change directories to the > ansible directory and run the following:
 
