@@ -23,6 +23,11 @@ Create a directory somewhere on your machine and enter the command: `git clone [
 
 That will create a directory called "terraform," which will include all of the content here on GitHub.
 
+### Edit the variables files
+This is when you need to customize the Terraform **variables.tf** file and the Ansible **common.yml** file. You'll find the **variables.tf** file in the `[ROOT]` directory and **common.yml** in `[ROOT]\ansible\global_vars` directory.
+
+Be sure to read the comments in those files as those are the most current instructions on what can be modified, what can't, and how they're all used.
+
 ## Amazon Web Services (AWS)
 ### AWS credentials
 Create a file called **credentials**, with no file extension, and place it in a hidden directory called **.aws** in the root of your home directory, if it doesn't already exist. This file is referenced by Terraform and the credentials used to stand up the AWS environment.
