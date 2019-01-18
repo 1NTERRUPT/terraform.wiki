@@ -9,6 +9,7 @@ The basic steps are:
 1. Modify the key variables files
 1. Run Terraform
 1. Run Ansible
+1. Update the hosts file on the jumpbox
 1. Have fun
 
 # Getting started
