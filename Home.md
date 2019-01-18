@@ -76,3 +76,14 @@ Change directories to the ansible directory, run the following script, and provi
 `bash startStartAnsible.sh`
 
 This will initiate the Ansible process and will take about 20 minutes or longer to run, depending on how many teams you have.
+
+## Update the jumpbox's hosts file
+We use ".test" domains to keep as much traffic as possible contained within the Treasure Hunt environment, which has some name resolution consequences. When the Ansible main playbook completes, there will be a file called _all_hosts_ in the ansible directory on the backstage server. The contents of that file need to be appended to the jumpbox's /etc/hosts file. If you have multiple instances of the jumpbox, then be sure to follow these steps for all of them.
+
+- `scp all_hosts team00.events.1nterrupt.com:`
+- Answer "yes" to the prompt about accepting the ssh key from the jumpbox instance
+- `ssh team00.events.1nterrupt.com`
+- `sudo su`
+- `cat all_hosts >> /etc/hosts`
+
+Please note the ":" at the end of the `scp` command and the double ">" in the `cat` command. If you use only a single ">", then you will overwrite the contents of the existing hosts file.
