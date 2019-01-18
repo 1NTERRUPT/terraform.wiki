@@ -63,14 +63,16 @@ Run the following from the [ROOT] directory:
 `terraform apply`
 
 ## Ansible
-One of the instances created by Terraform is called _backstage_, and this instance is the central configuration server from which Ansible is run to install software, users, create and populate directories, etc., on all of the EC2 instances. To get there, you'll need to ssh in:
+One of the instances created by Terraform is called _backstage_, and this instance is the central configuration server from which Ansible is run to install software, users, create and populate directories, etc., on all of the EC2 instances. 
 
-`ssh -i ~/.ssh/[key.pem] [user]@[url]` 
+First run the script below copy your AWS config file to the _backstage_ instance. The script will ask you for your config file name and for the file name of your .pem file in order to ssh in. You should only need to run this script once:
 
-- Substitute the key file name for the name of the .pem file you received, and the user name and url will be provided.
+`./backstage_creds.sh`
+
+To ssh into the environment any other time, you can run `./backstage_ssh.sh`. The script will prompt you for the name of your ssh key, include the file extension.
 
 Change directories to the > ansible directory and run the following:
 
-`ansible-playbook -i ec2.py utilitel.yml`
+`bash startStartAnsible.sh`
 
 This will initiate the Ansible process and will take about 20 minutes to run.
