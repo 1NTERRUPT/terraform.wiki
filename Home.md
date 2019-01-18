@@ -71,8 +71,8 @@ First run the script below copy your AWS config file to the _backstage_ instance
 
 To ssh into the environment any other time, you can run `./backstage_ssh.sh`. The script will prompt you for the name of your ssh key, include the file extension.
 
-Change directories to the > ansible directory and run the following:
+Change directories to the ansible directory, run the following script, and provide the Ansible vault password when prompted:
 
 `bash startStartAnsible.sh`
 
-This will initiate the Ansible process and will take about 20 minutes to run.
+This will initiate the Ansible process and will take about 20 minutes or longer to run, depending on how many teams you have.
